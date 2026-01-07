@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
+
 
 type Theme = "excalibur" | "shogun" | "spartan";
 
@@ -26,6 +28,12 @@ function readThemeFromUrl(): Theme {
   if (t === "shogun" || t === "spartan" || t === "excalibur") return t;
   return "excalibur";
 }
+const searchParams = useSearchParams();
+const themeParam = (searchParams.get("theme") || "").toLowerCase();
+const initialTheme: Theme =
+  themeParam === "shogun" || themeParam === "spartan" || themeParam === "excalibur"
+    ? (themeParam as Theme)
+    : "excalibur";
 
 export default function ForgePage() {
   const initialTheme = readThemeFromUrl();
@@ -297,3 +305,7 @@ function BatPreview({ build }: { build: Build }) {
     </div>
   );
 }
+useEffect(() => {
+  setTheme(initialTheme);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+}, [themeParam]);
