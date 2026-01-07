@@ -306,6 +306,10 @@ function BatPreview({ build }: { build: Build }) {
   );
 }
 useEffect(() => {
-  setTheme(initialTheme);
+setTheme(initialTheme);
   // eslint-disable-next-line react-hooks/exhaustive-deps
 }, [themeParam]);
+function setTheme(initialTheme: string) {
+    throw new Error("Function not implemented.");
+}
+
